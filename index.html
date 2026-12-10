@@ -1,0 +1,1569 @@
+<!-- © 13.12. 2026 г.  [Любовь Чужинова].  «Контрольная работа». Все права защищены. -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Контрольная работа</title>
+    <style>
+        :root {
+            --primary-color: #3e2723;
+            --accent-color: #cc0000;
+            --success-color: #2e7d32;
+            --blue-instruction: #00008B;
+            --bg-color: #d9c8a9;
+            --frame-bg: #fdfbf7;
+            --text-color: #3e2723;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            overflow-x: hidden;
+            color: var(--text-color);
+        }
+        main { 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            justify-content: flex-start;
+        }
+        
+        .scene-wrapper {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            width: calc(30% + 405px);
+            height: 100vh;
+            flex-shrink: 0;
+            position: relative;
+            background: var(--bg-color);
+        }
+        .svg-container {
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-color);
+            position: relative;
+        }
+        svg { display: block; width: 100%; height: 100%; background: transparent; }
+        .flower-emoji { font-size: 5em; line-height: 1; dominant-baseline: central; text-anchor: middle; }
+        .desk-group { cursor: default; }
+        
+        #clock-overlay {
+            position: absolute; left: 4.57%; top: 10%;
+            width: 18%; aspect-ratio: 1 / 1;
+            cursor: pointer; z-index: 20;
+        }
+        #time-question {
+            position: absolute; top: calc(-35% + 6px); left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 900;
+            font-size: clamp(12px, 1.8vw, 22px);
+            color: var(--accent-color);
+            text-shadow: 0 0 8px #ffaaaa;
+            opacity: 0; transition: opacity 0.15s ease;
+            white-space: nowrap; pointer-events: none;
+            text-align: center;
+        }
+        #time-question.show { opacity: 1; }
+        #clock-face {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #fcf8ed;
+            border: max(3px, 0.6vw) solid #3d2b1b;
+            box-shadow: 0 4px 4px #00000040;
+            position: relative;
+        }
+        .clock-number {
+            position: absolute;
+            font-size: max(8px, 1vw);
+            font-weight: bold;
+            color: #1f2a1e;
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+        .clock-hand {
+            position: absolute;
+            bottom: 50%; left: 50%;
+            transform-origin: bottom center;
+            border-radius: 2px;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 40px;
+            padding-bottom: 20px;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .right-frame {
+            margin: 0;
+            width: 94%;
+            max-width: 820px;
+            height: calc(100vh - 80px);
+            background-color: var(--frame-bg);
+            border-radius: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-gutter: stable;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .copyright-footer {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            padding: 10px;
+            margin-top: 10px;
+            width: 94%;
+            max-width: 820px;
+        }
+
+        .bottom-instruction {
+            position: absolute; bottom: 24px; left: 0;
+            width: 100%; text-align: center;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: clamp(16px, 2.2vw, 22px);
+            letter-spacing: -0.5px;
+            pointer-events: none;
+            z-index: 15;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1.main-title {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: clamp(18px, 2.5vw, 28px);
+        }
+        .motto {
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            color: var(--blue-instruction);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: clamp(22px, 2.8vw, 32px);
+            line-height: 1.4;
+        }
+        .progress-container { width: 100%; margin-bottom: 15px; text-align: center; }
+        .progress-text {
+            font-family: Arial, sans-serif;
+            font-weight: 900;
+            color: #800020;
+            margin-bottom: 8px;
+            font-size: clamp(20px, 2.5vw, 26px);
+        }
+        .progress-bar-bg {
+            width: 100%; height: 12px;
+            background-color: #e0d0b0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #4CAF50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .task-section { 
+            display: none; 
+            width: 100%; 
+            animation: fadeIn 0.5s; 
+            padding-bottom: 120px;
+        }
+        .task-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .task-title {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: clamp(18px, 2.5vw, 26px);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 5px;
+        }
+        .task-content {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: clamp(16px, 2vw, 22px);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .task-content p {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .instruction-text {
+            font-size: clamp(22px, 3vw, 28px) !important;
+            font-weight: bold !important;
+            color: var(--blue-instruction) !important;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .line-input {
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: clamp(18px, 2.5vw, 24px);
+            outline: none;
+            padding: 4px 5px;
+            border-radius: 0;
+            cursor: text;
+            flex: 1;
+            min-width: 100px;
+            max-width: 150px;
+        }
+        .line-input-short {
+            flex: 0 0 70px !important;
+            min-width: 70px !important;
+            max-width: 70px !important;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: clamp(18px, 2.5vw, 24px);
+            outline: none;
+            padding: 4px 0;
+        }
+        .line-input-long {
+            flex: 0 0 130px !important;
+            min-width: 130px !important;
+            max-width: 180px !important;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: clamp(18px, 2.5vw, 24px);
+            outline: none;
+            padding: 4px 0;
+        }
+        .line-input:focus, .line-input-short:focus, .line-input-long:focus {
+            border-bottom-color: var(--accent-color);
+            background-color: rgba(255,255,255,0.5);
+        }
+        .line-input:disabled, .line-input-short:disabled, .line-input-long:disabled, .calc-input:disabled, .order-box:disabled {
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+            color: #666;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: clamp(16px, 2vw, 18px);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-right: 10px;
+            margin-top: 10px;
+            min-height: 48px;
+            min-width: 48px;
+        }
+        .btn:hover { background-color: #5a3b35; }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { background-color: #ccc; cursor: not-allowed; }
+        
+        .feedback-msg {
+            margin-top: 10px;
+            font-weight: 900;
+            font-family: Arial, sans-serif;
+            min-height: 30px;
+            font-size: clamp(18px, 2.5vw, 24px);
+            white-space: normal;
+            text-align: center;
+        }
+        .error { color: var(--accent-color); }
+        .success { color: var(--success-color); }
+        
+        .math-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .column-calc {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: clamp(22px, 3vw, 30px);
+            color: var(--primary-color);
+            line-height: 1.3;
+            text-align: right;
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .calc-input {
+            border: none;
+            border-bottom: none !important;
+            background: transparent;
+            text-align: right;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: clamp(22px, 3vw, 30px);
+            color: var(--primary-color);
+            width: 100%;
+            height: 40px;
+            padding: 2px 0;
+            outline: none;
+            cursor: text;
+            border-radius: 0;
+            transition: all 0.2s;
+            letter-spacing: 1ch;
+            line-height: 36px;
+            display: block;
+            box-sizing: border-box;
+            margin: 0;
+        }
+        .calc-input:focus {
+            background-color: rgba(255,255,255,0.5);
+        }
+        .calc-line {
+            border-top: 2px solid var(--primary-color);
+            margin: 1px 0;
+            width: 100%;
+            height: 2px;
+        }
+        
+        .order-box {
+            width: 28px; height: 28px;
+            border: 1.5px solid var(--primary-color);
+            background: #fff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--accent-color);
+            margin: 0;
+            display: block;
+            outline: none;
+            border-radius: 4px;
+        }
+        .order-box:focus { border-color: var(--accent-color); background-color: #fff5f5; }
+        
+        .expr-container {
+            display: flex;
+            align-items: flex-end;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .expr-container > span:not(.op-group):not(.bracket-group) {
+            line-height: 28px;
+        }
+        .op-group {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            margin: 0 4px;
+            vertical-align: bottom;
+            height: 56px;
+            gap: 0;
+        }
+        .bracket-group {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            margin: 0 2px;
+            vertical-align: bottom;
+            height: 56px;
+            gap: 0;
+        }
+        .op-symbol { 
+            display: block; 
+            font-size: 1.2em; 
+            line-height: 28px;
+            margin-top: 0;
+        }
+        .op-symbol.mult {
+            font-size: 0.95em;
+        }
+        .bracket-text {
+            display: block;
+            line-height: 28px;
+        }
+        .answer-span {
+            line-height: 28px !important;
+            display: inline-flex;
+            align-items: flex-end;
+            vertical-align: baseline;
+            gap: 5px;
+            margin-bottom: 2px;
+        }
+        
+        .result-box {
+            text-align: center;
+            padding: 20px;
+            border: 3px dashed var(--primary-color);
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            border-radius: 8px;
+        }
+        .res-name { font-size: clamp(18px, 2.5vw, 24px); font-weight: bold; color: var(--primary-color); margin-bottom: 15px; }
+        .res-grade-text { color: #800000; font-weight: bold; font-size: clamp(32px, 5vw, 48px); margin: 10px 0; }
+        .res-correct-text { color: var(--accent-color); font-weight: bold; font-size: clamp(18px, 2.5vw, 24px); margin: 10px 0; }
+        .res-motivation-text { color: #006400; font-weight: bold; font-size: clamp(16px, 2.2vw, 22px); margin: 15px 0; line-height: 1.4; }
+        .final-warning {
+            margin-top: 15px;
+            font-size: clamp(14px, 2vw, 18px);
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .confetti-layer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .flower-particle {
+            position: absolute;
+            bottom: -50px;
+            font-size: 28px;
+            animation: floatUp 4s linear forwards;
+            opacity: 0.9;
+            will-change: transform, opacity;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .teacher-emoji {
+            text-align: center;
+            font-size: 18em !important;
+            line-height: 0.75;
+            user-select: none;
+            opacity: 0.9;
+            pointer-events: none;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0;
+        }
+        #page-task3 .teacher-emoji { font-size: 17em !important; }
+        #page-task4 .teacher-emoji { font-size: 14em !important; bottom: 10px; }
+        #page-task5 .teacher-emoji { font-size: 10em !important; }
+        #page-task6 .teacher-emoji { font-size: 18em !important; bottom: 10px; }
+        #page-task7 .teacher-emoji {
+            font-size: 14em !important;
+            bottom: 10px;
+        }
+        #page-task7 .btn {
+            margin-bottom: 110px;
+        }
+
+        #page-intro { 
+            position: static !important; 
+            padding-bottom: 20px !important;
+        }
+        #page-intro .teacher-emoji {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .scene-wrapper { width: 40%; }
+            .right-frame, .copyright-footer { width: 92%; }
+        }
+        @media screen and (max-width: 768px) {
+            body { flex-direction: column; overflow-y: auto; height: auto; }
+            .scene-wrapper { width: 100%; height: 35vh; flex-shrink: 1; }
+            .right-panel { width: 100%; padding-top: 0; }
+            .right-frame, .copyright-footer {
+                width: 100%; 
+                max-width: 100%;
+                height: auto; 
+                min-height: 65vh;
+                margin: 0; 
+                padding: 15px;
+                border-radius: 12px 12px 0 0;
+            }
+            .bottom-instruction { display: none; }
+            .math-row { flex-direction: column; gap: 20px; }
+            .teacher-emoji { font-size: 10em !important; margin-top: 20px; pointer-events: auto; position: relative; bottom: auto; left: auto; transform: none; }
+            #page-task3 .teacher-emoji { font-size: 12em !important; }
+            #page-task4 .teacher-emoji,
+            #page-task5 .teacher-emoji,
+            #page-task6 .teacher-emoji,
+            #page-task7 .teacher-emoji { font-size: 6em !important; }
+            #page-task7 .btn { margin-bottom: 20px; }
+        }
+        @media screen and (max-width: 480px) {
+            .scene-wrapper { height: 30vh; }
+            .btn { width: 100%; margin-right: 0; margin-bottom: 10px; }
+            .expr-container { font-size: 16px; }
+            .order-box { width: 26px; height: 26px; font-size: 14px; }
+        }
+        @media screen and (max-width: 360px) {
+            .right-frame { padding: 10px; }
+            h1.main-title { font-size: 18px; }
+        }
+        @media screen and (min-height: 900px) and (max-width: 1024px) {
+            .scene-wrapper { height: 50vh; }
+        }
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            body { flex-direction: row; overflow: hidden; }
+            .scene-wrapper { width: 35%; height: 100vh; }
+            .right-frame {
+                position: absolute; top: 10px; bottom: 10px; right: 10px;
+                width: 60%; height: calc(100vh - 20px); margin: 0;
+            }
+            .bottom-instruction { display: none; }
+            .teacher-emoji { display: none; }
+        }
+        @media (pointer: coarse) {
+            .btn { min-height: 56px; font-size: 20px; }
+            .line-input, .calc-input, .order-box { min-height: 48px; }
+            .order-box { width: 36px; height: 36px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <main role="main">
+        <section class="scene-wrapper" aria-label="Иллюстрация класса">
+            <div class="svg-container">
+                <svg viewBox="0 0 700 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Классная доска и парты">
+                    <rect x="0" y="0" width="700" height="280" fill="#e8dec6" />
+                    <rect x="0" y="280" width="700" height="120" fill="#b5916a" />
+                    <rect x="0" y="280" width="700" height="120" fill="url(#floorPattern)" />
+                    <defs>
+                        <pattern id="floorPattern" width="60" height="120" patternUnits="userSpaceOnUse">
+                            <rect width="60" height="120" fill="#b5916a" />
+                            <rect x="0" y="0" width="58" height="120" fill="#a8835e" />
+                            <line x1="0" y1="0" x2="0" y2="120" stroke="#8b6f4e" stroke-width="1" />
+                        </pattern>
+                        <radialGradient id="boardGrad" cx="30%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#2d5a44" />
+                            <stop offset="100%" stop-color="#143024" />
+                        </radialGradient>
+                    </defs>
+                    <rect x="180" y="30" width="340" height="130" rx="12" ry="12" fill="#1e3a2f" stroke="#5f7a5a" stroke-width="6" />
+                    <rect x="180" y="30" width="340" height="130" rx="12" ry="12" fill="url(#boardGrad)" />
+                    <text x="350" y="55" fill="#ffffff" font-weight="bold" font-size="16" letter-spacing="3" text-anchor="middle" font-family="'Segoe UI', sans-serif">Контрольная работа</text>
+                    <rect x="230" y="165" width="240" height="8" rx="4" fill="#d4b48c" />
+                    
+                    <g class="desk-group" transform="translate(120, 270)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(280, 270)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(440, 270)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(600, 270)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(120, 330)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(280, 330)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(440, 330)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    <g class="desk-group" transform="translate(600, 330)"><rect x="-40" y="-10" width="80" height="30" rx="4" fill="#b58b5a" stroke="#6f5437" stroke-width="2" /><rect x="-44" y="-16" width="88" height="10" rx="4" fill="#dab07c" /><rect x="-32" y="20" width="8" height="14" fill="#4d3a25" /><rect x="24" y="20" width="8" height="14" fill="#4d3a25" /></g>
+                    
+                    <text x="40" y="360" font-size="5em" class="flower-emoji">🪴</text>
+                    <text x="660" y="360" font-size="5em" class="flower-emoji">🪴</text>
+                </svg>
+                <div id="clock-overlay" role="button" aria-label="Часы" tabindex="0">
+                    <div id="time-question">Который час?</div>
+                    <div id="clock-face">
+                        <div class="clock-number" style="top: 8%; left: 50%;">12</div>
+                        <div class="clock-number" style="top: 13.6%; left: 71%;">1</div>
+                        <div class="clock-number" style="top: 29%; left: 86.4%;">2</div>
+                        <div class="clock-number" style="top: 50%; left: 92%;">3</div>
+                        <div class="clock-number" style="top: 71%; left: 86.4%;">4</div>
+                        <div class="clock-number" style="top: 86.4%; left: 71%;">5</div>
+                        <div class="clock-number" style="top: 92%; left: 50%;">6</div>
+                        <div class="clock-number" style="top: 86.4%; left: 29%;">7</div>
+                        <div class="clock-number" style="top: 71%; left: 13.6%;">8</div>
+                        <div class="clock-number" style="top: 50%; left: 8%;">9</div>
+                        <div class="clock-number" style="top: 29%; left: 13.6%;">10</div>
+                        <div class="clock-number" style="top: 13.6%; left: 29%;">11</div>
+                        <div id="hour-hand" class="clock-hand" style="width: max(3px, 0.4vw); height: 30%; background: #2a3a2a; transform: translateX(-50%) rotate(30deg);"></div>
+                        <div id="minute-hand" class="clock-hand" style="width: max(2px, 0.3vw); height: 45%; background: #3d3d3d; transform: translateX(-50%) rotate(120deg);"></div>
+                        <div id="second-hand" class="clock-hand" style="width: max(1px, 0.15vw); height: 50%; background: #b33e3e; transform: translateX(-50%) rotate(200deg);"></div>
+                        <div style="position: absolute; top: 50%; left: 50%; width: max(6px, 0.8vw); height: max(6px, 0.8vw); background: #1f2a1e; border: max(1px, 0.15vw) solid #fcf8ed; border-radius: 50%; transform: translate(-50%, -50%);"></div>
+                    </div>
+                </div>
+                <div class="bottom-instruction">Нажми на часы и ответь на вопрос.</div>
+            </div>
+        </section>
+
+        <div class="right-panel">
+            <section class="right-frame" aria-label="Рабочая область">
+                <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+                
+                <nav id="page-intro" class="task-section active" aria-label="Регистрация">
+                    <h1 class="main-title">Контрольная работа</h1>
+                    <p class="motto">Мы внимательные, смелые, умные — <br>С математикой мы самые дружные!</p>
+                    <div class="progress-container">
+                        <div class="progress-text">Прогресс: <span id="progress-count" aria-live="polite">0</span>/7</div>
+                        <div class="progress-bar-bg" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="task-content">
+                        <label for="student-name">Регистрация ученика:</label><br>
+                        <input type="text" id="student-name" placeholder="Фамилия, имя" autocomplete="off" spellcheck="false" style="width: 100%; padding: 12px; border: 2px solid #d9c8a9; border-radius: 6px; font-family: Arial; font-weight: bold; color: #3e2723; font-size: clamp(18px, 2.5vw, 24px); margin-top: 8px;">
+                        <output id="name-error" class="feedback-msg error" aria-live="polite"></output>
+                    </div>
+                    <button class="btn" onclick="startWork()">Начать решать</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </nav>
+
+                <section id="page-task1" class="task-section" aria-label="Задание 1">
+                    <h2 class="task-title">Задание 1. Тема: «Нумерация многозначных чисел в пределах <span style="white-space: nowrap;">1 000 000</span>»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Напиши число, которое предшествует при счёте числу.</span>
+                        <p>
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q1" autocomplete="off">, 9 000 000;</span> 
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q2" autocomplete="off">, 899 999;</span> 
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q3" autocomplete="off">, 539 889;</span> 
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q4" autocomplete="off">, 167 779;</span> 
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q5" autocomplete="off">, 800 000;</span>
+                            <span style="white-space: nowrap;"><input type="text" class="line-input" id="t1-q6" autocomplete="off">, 899 800.</span>
+                        </p>
+                    </div>
+                    <output id="fb-task1" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(1)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task2')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task2" class="task-section" aria-label="Задание 2">
+                    <h2 class="task-title">Задание 2. Тема: «Нумерация многозначных чисел в пределах <span style="white-space: nowrap;">1 000 000</span>»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Напиши число, которое следует в натуральном ряду за числом.</span>
+                        <p style="line-height: 2.2;">
+                            <span style="white-space: nowrap;">7599, <input type="text" class="line-input" id="t2-q1" autocomplete="off" style="min-width: 100px;"></span>; 
+                            <span style="white-space: nowrap;">17 959, <input type="text" class="line-input" id="t2-q2" autocomplete="off" style="min-width: 100px;"></span>; 
+                            <span style="white-space: nowrap;">859 859, <input type="text" class="line-input" id="t2-q3" autocomplete="off" style="min-width: 100px;"></span>; 
+                            <span style="white-space: nowrap;">1 000 019, <input type="text" class="line-input" id="t2-q4" autocomplete="off" style="min-width: 130px;"></span>; 
+                            <span style="white-space: nowrap;">229 239, <input type="text" class="line-input" id="t2-q5" autocomplete="off" style="min-width: 100px;"></span>; 
+                            <span style="white-space: nowrap;">110 109, <input type="text" class="line-input" id="t2-q6" autocomplete="off" style="min-width: 100px;"></span>.
+                        </p>
+                    </div>
+                    <output id="fb-task2" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(2)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task3')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task3" class="task-section" aria-label="Задание 3">
+                    <h2 class="task-title">Задание 3. Тема: «Письменное сложение и вычитание в столбик»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Реши выражения.</span>
+                        <div class="math-row" role="grid">
+                            <div class="column-calc" role="gridcell">  6 4 6<br>+ 2 9 7<div class="calc-line"></div><input type="text" class="calc-input" id="t3-a1" autocomplete="off"></div>
+                            <div class="column-calc" role="gridcell">  3 9 7<br>+ 4 2 3<div class="calc-line"></div><input type="text" class="calc-input" id="t3-a2" autocomplete="off"></div>
+                            <div class="column-calc" role="gridcell">  9 0 0<br>&minus; 3 8 4<div class="calc-line"></div><input type="text" class="calc-input" id="t3-a3" autocomplete="off"></div>
+                            <div class="column-calc" role="gridcell">  9 4 5<br>&minus; 6 8 8<div class="calc-line"></div><input type="text" class="calc-input" id="t3-a4" autocomplete="off"></div>
+                        </div>
+                    </div>
+                    <output id="fb-task3" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(3)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task4')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task4" class="task-section" aria-label="Задание 4">
+                    <h2 class="task-title">Задание 4. Тема: «Таблица умножения и деления»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Вычисли.</span>
+                        <div style="display: flex; gap: 70px; flex-wrap: wrap; justify-content: center; font-family: Arial, sans-serif; font-weight: bold; color: #3e2723; font-size: clamp(20px, 2.5vw, 26px);" role="grid">
+                            <div style="display: flex; flex-direction: column; gap: 15px; min-width: 140px;">
+                                <p role="gridcell">8 х 6 = <input type="text" class="line-input-short" id="t4-q1" autocomplete="off"></p>
+                                <p role="gridcell">42 : 7 = <input type="text" class="line-input-short" id="t4-q4" autocomplete="off"></p>
+                                <p role="gridcell">4 х 7 = <input type="text" class="line-input-short" id="t4-q7" autocomplete="off"></p>
+                                <p role="gridcell">45 : 9 = <input type="text" class="line-input-short" id="t4-q10" autocomplete="off"></p>
+                                <p role="gridcell">8 х 3 = <input type="text" class="line-input-short" id="t4-q13" autocomplete="off"></p>
+                                <p role="gridcell">16 : 8 = <input type="text" class="line-input-short" id="t4-q16" autocomplete="off"></p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 15px; min-width: 140px;">
+                                <p role="gridcell">7 х 10 = <input type="text" class="line-input-short" id="t4-q2" autocomplete="off"></p>
+                                <p role="gridcell">50 : 5 = <input type="text" class="line-input-short" id="t4-q5" autocomplete="off"></p>
+                                <p role="gridcell">5 х 5 = <input type="text" class="line-input-short" id="t4-q8" autocomplete="off"></p>
+                                <p role="gridcell">15 : 3 = <input type="text" class="line-input-short" id="t4-q11" autocomplete="off"></p>
+                                <p role="gridcell">8 х 9 = <input type="text" class="line-input-short" id="t4-q14" autocomplete="off"></p>
+                                <p role="gridcell">27 : 3 = <input type="text" class="line-input-short" id="t4-q17" autocomplete="off"></p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 15px; min-width: 140px;">
+                                <p role="gridcell">12 : 4 = <input type="text" class="line-input-short" id="t4-q3" autocomplete="off"></p>
+                                <p role="gridcell">8 х 5 = <input type="text" class="line-input-short" id="t4-q6" autocomplete="off"></p>
+                                <p role="gridcell">64 : 8 = <input type="text" class="line-input-short" id="t4-q9" autocomplete="off"></p>
+                                <p role="gridcell">8 х 10 = <input type="text" class="line-input-short" id="t4-q12" autocomplete="off"></p>
+                                <p role="gridcell">40 : 8 = <input type="text" class="line-input-short" id="t4-q15" autocomplete="off"></p>
+                                <p role="gridcell">9 х 9 = <input type="text" class="line-input-short" id="t4-q18" autocomplete="off"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <output id="fb-task4" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(4)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task5')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task5" class="task-section" aria-label="Задание 5">
+                    <h2 class="task-title">Задание 5. Тема: «Порядок действий в выражении»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Расставь порядок действий над выражениями и вычисли их значения.</span>
+                        
+                        <div class="expr-container">
+                            <span>360</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o1-1" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над :"><span class="op-symbol">:</span></span>
+                            <span class="bracket-group"><input type="text" class="order-box" id="t5-o1-2" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над (9-3)"><span class="bracket-text">(9 – 3)</span></span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o1-3" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над х"><span class="op-symbol mult">х</span></span>
+                            <span>8</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o1-4" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span>6</span>
+                            <span class="answer-span">= <input type="text" class="line-input-short" id="t5-q1" autocomplete="off" aria-label="Ответ 1"></span>
+                        </div><br>
+                        
+                        <div class="expr-container">
+                            <span>360</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o2-1" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над :"><span class="op-symbol">:</span></span>
+                            <span>9</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o2-2" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span>3</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o2-3" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над х"><span class="op-symbol mult">х</span></span>
+                            <span>8</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o2-4" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span class="answer-span">6 = <input type="text" class="line-input-short" id="t5-q2" autocomplete="off" aria-label="Ответ 2"></span>
+                        </div><br>
+                        
+                        <div class="expr-container">
+                            <span>360</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o3-1" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над :"><span class="op-symbol">:</span></span>
+                            <span>9</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o3-2" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span class="bracket-group"><input type="text" class="order-box" id="t5-o3-3" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над (3х8)"><span class="bracket-text">(3 х 8)</span></span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o3-4" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span class="answer-span">6 = <input type="text" class="line-input-short" id="t5-q3" autocomplete="off" aria-label="Ответ 3"></span>
+                        </div><br>
+                        
+                        <div class="expr-container">
+                            <span>360</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o4-1" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над :"><span class="op-symbol">:</span></span>
+                            <span>9</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o4-2" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над –"><span class="op-symbol">–</span></span>
+                            <span>3</span>
+                            <span class="op-group"><input type="text" class="order-box" id="t5-o4-3" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над х"><span class="op-symbol mult">х</span></span>
+                            <span class="bracket-group"><input type="text" class="order-box" id="t5-o4-4" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Порядок над (8-6)"><span class="bracket-text">(8 – 6)</span></span>
+                            <span class="answer-span">= <input type="text" class="line-input-short" id="t5-q4" autocomplete="off" aria-label="Ответ 4"></span>
+                        </div>
+                    </div>
+                    <output id="fb-task5" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(5)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task6')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task6" class="task-section" aria-label="Задание 6">
+                    <h2 class="task-title">Задание 6. Тема: «Периметр и площадь прямоугольника»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Вычисли устно и заполни пропуски.</span>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 15px;">
+                            <div style="text-align: center; border: 1px solid #d9c8a9; padding: 15px; border-radius: 8px;">
+                                <div style="width: 80px; height: 80px; border: 2px solid #3e2723; margin: 55px auto 0; position: relative; background: transparent;">
+                                    <span style="position: absolute; left: 50%; top: -50px; transform: translateX(-50%); font-weight: bold; white-space: nowrap;">8 см</span>
+                                    <span style="position: absolute; right: -55px; top: 50%; transform: translateY(-50%); font-weight: bold;">8 см</span>
+                                </div>
+                                <div style="margin-top: 15px; text-align: left; display: inline-block;">
+                                    S = <input type="text" class="line-input-long" id="t6-1s" autocomplete="off"><br>
+                                    Р = <input type="text" class="line-input-long" id="t6-1p" autocomplete="off">
+                                </div>
+                            </div>
+                            <div style="text-align: center; border: 1px solid #d9c8a9; padding: 15px; border-radius: 8px;">
+                                <div style="width: 70px; height: 70px; border: 2px solid #3e2723; margin: 0 auto; background: transparent;"></div>
+                                <div style="font-weight: bold; margin-top: 10px; margin-bottom: 10px;">Р = 12 м</div>
+                                <div style="text-align: left; display: inline-block;">
+                                    S = <input type="text" class="line-input-long" id="t6-2s" autocomplete="off">
+                                </div>
+                            </div>
+                            <div style="text-align: center; border: 1px solid #d9c8a9; padding: 15px; border-radius: 8px;">
+                                <div style="width: 90px; height: 50px; border: 2px solid #3e2723; margin: 0 auto; position: relative; background: transparent;">
+                                    <span style="position: absolute; right: -55px; top: 50%; transform: translateY(-50%); font-weight: bold;">9 дм</span>
+                                </div>
+                                <div style="font-weight: bold; margin-top: 10px; margin-bottom: 10px;">S = 63 кв. дм.</div>
+                                <div style="text-align: left; display: inline-block;">
+                                    Р = <input type="text" class="line-input-long" id="t6-3p" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <output id="fb-task6" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(6)">Проверить</button>
+                    <button class="btn" onclick="nextPage('page-task7')">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-task7" class="task-section" aria-label="Задание 7">
+                    <h2 class="task-title">Задание 7. Тема: «Решение арифметических задач»</h2>
+                    <div class="task-content">
+                        <span class="instruction-text">Запиши решение к задаче с пояснениями и ответ.</span>
+                        <p style="font-style: italic; background: #f0ebe3; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                            В большой бочке 120 л воды, а в маленькой бочке в 2 раза меньше. Сколько литров воды в большой бочке и в четырёх маленьких бочках вместе?
+                        </p>
+                        <p>Решение:<br>
+                        <textarea id="t7-solution" autocomplete="off" spellcheck="false" style="width: 100%; min-height: 120px; border: 2px solid #d9c8a9; border-radius: 6px; padding: 10px; font-family: Arial; font-weight: bold; color: #3e2723; font-size: clamp(16px, 2vw, 20px); margin-top: 5px;"></textarea></p>
+                        <p>Ответ (напиши ответ полно!): <input type="text" class="line-input" id="t7-answer" autocomplete="off" style="width: 100%; max-width: 400px; text-align: left; font-size: clamp(16px, 2vw, 20px);"></p>
+                    </div>
+                    <output id="fb-task7" class="feedback-msg" aria-live="polite"></output>
+                    <button class="btn" onclick="checkTask(7)">Проверить</button>
+                    <button class="btn" onclick="showResults()">Далее</button>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+
+                <section id="page-results" class="task-section" aria-label="Результаты работы">
+                    <h2 class="task-title">Результаты работы</h2>
+                    <div class="result-box">
+                        <div class="res-name">Ученик: <span id="res-name"></span></div>
+                        <div class="res-grade-text" id="res-grade" aria-live="polite"></div>
+                        <div class="res-correct-text" id="res-correct"></div>
+                        <div class="res-correct-text" style="color: #3e2723; font-size: 18px;">Ошибок: <span id="res-errors"></span></div>
+                        <p class="res-motivation-text" id="res-motivation"></p>
+                        
+                        <button class="btn" onclick="generatePDF()" style="width: 100%; max-width: 400px; margin: 20px auto 0; display: block;">Отправка результата в PDF</button>
+                        <p class="final-warning">Не забудь нажать на кнопку «Отправка результата в PDF».</p>
+                    </div>
+                    <div class="teacher-emoji" aria-hidden="true">👩🏻‍🏫</div>
+                </section>
+            </section>
+
+            <div class="copyright-footer">
+                © 13.12. 2026 г [Любовь Чужинова]. Все права защищены.
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxzuwWXV6U9BYTSyCVRB0iUasLmgMl8EaflfC8LUIjMXLKy5vOoIq0fm3fWabkjPL0b/exec';
+
+        let audioCtx = null;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                if (!audioCtx) audioCtx = new AudioContext();
+                const buffer = audioCtx.createBuffer(1, 1, 22050);
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                source.connect(audioCtx.destination);
+                source.start(0);
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                audioUnlocked = true;
+            } catch(e) { console.error("Audio unlock failed:", e); }
+        }
+
+        function playWinSound() {
+            unlockAudio();
+            if (!audioCtx) return;
+            setTimeout(() => {
+                try {
+                    const now = audioCtx.currentTime;
+                    const notes = [261.63, 329.63, 392.00, 523.25];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        const startTime = now + i * 0.1;
+                        gain.gain.setValueAtTime(0, startTime);
+                        gain.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.3);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + 0.35);
+                    });
+                    const chordTime = now + 0.45;
+                    notes.forEach(freq => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0, chordTime);
+                        gain.gain.linearRampToValueAtTime(0.2, chordTime + 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, chordTime + 1.5);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(chordTime);
+                        osc.stop(chordTime + 1.5);
+                    });
+                } catch(e) { console.error("Audio playback error:", e); }
+            }, 50);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.order-box').forEach(input => input.value = '');
+            document.querySelectorAll('.calc-input').forEach(input => input.value = '');
+            document.querySelectorAll('.line-input, .line-input-short, .line-input-long').forEach(input => input.value = '');
+            document.querySelectorAll('textarea').forEach(input => input.value = '');
+        });
+
+        (function() {
+            const hourHand = document.getElementById('hour-hand');
+            const minuteHand = document.getElementById('minute-hand');
+            const secondHand = document.getElementById('second-hand');
+            const clockOverlay = document.getElementById('clock-overlay');
+            const question = document.getElementById('time-question');
+            let isPaused = false, pauseStartTime = 0, totalPausedDuration = 0;
+            const initialTotalSeconds = 10 * 3600 + 10 * 60 + 30;
+            const clockStartTimestamp = Date.now() - initialTotalSeconds * 1000;
+            function updateClock() {
+                if (!isPaused) {
+                    const now = Date.now();
+                    const elapsedSeconds = (now - clockStartTimestamp - totalPausedDuration) / 1000;
+                    const sec = elapsedSeconds % 60;
+                    const min = (elapsedSeconds * 30.0 / 60) % 60;
+                    const hour = (elapsedSeconds / 3600) % 12;
+                    if (secondHand) secondHand.style.transform = `translateX(-50%) rotate(${sec * 6}deg)`;
+                    if (minuteHand) minuteHand.style.transform = `translateX(-50%) rotate(${min * 6}deg)`;
+                    if (hourHand) hourHand.style.transform = `translateX(-50%) rotate(${hour * 30}deg)`;
+                }
+                requestAnimationFrame(updateClock);
+            }
+            function toggleClock() {
+                if (isPaused) {
+                    totalPausedDuration += (Date.now() - pauseStartTime);
+                    isPaused = false;
+                    if (question) question.classList.remove('show');
+                } else {
+                    pauseStartTime = Date.now();
+                    isPaused = true;
+                    if (question) question.classList.add('show');
+                }
+            }
+            if (clockOverlay) {
+                clockOverlay.addEventListener('click', function(e) { e.stopPropagation(); toggleClock(); });
+                clockOverlay.addEventListener('keydown', function(e) { if(e.key==='Enter'||e.key===' ') { e.preventDefault(); toggleClock(); } });
+            }
+            requestAnimationFrame(updateClock);
+        })();
+
+        let studentName = "";
+        let currentTask = 0;
+        let errorsCount = 0;
+        let firstAttemptCorrect = new Array(8).fill(false);
+        let taskChecked = new Array(8).fill(false);
+        let workFinished = false;
+        let confettiInterval = null;
+        let taskSnapshots = {};
+        let currentTaskForPDF = 0;
+
+        function startWork() {
+            unlockAudio();
+            const nameInput = document.getElementById('student-name');
+            const nameError = document.getElementById('name-error');
+            const val = nameInput.value.trim();
+            if (!val) { nameError.textContent = "Напиши полную фамилию, имя"; return; }
+            const parts = val.split(/[\s,]+/).filter(p => p.length > 0);
+            if (parts.length < 2) { nameError.textContent = "Напиши полную фамилию, имя"; return; }
+            studentName = val;
+            nextPage('page-task1');
+        }
+
+        function nextPage(pageId) {
+            if (currentTask > 0 && currentTask < 8) {
+                if (!taskChecked[currentTask]) {
+                    const fb = document.getElementById('fb-task' + currentTask);
+                    if(fb) { 
+                        fb.textContent = "Нажми на кнопку «Проверить»!"; 
+                        fb.className = "feedback-msg error"; 
+                    }
+                    return;
+                }
+            }
+            document.querySelectorAll('.task-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (pageId.startsWith('page-task')) { 
+                currentTask = parseInt(pageId.replace('page-task', '')); 
+                if (pageId !== 'page-results') stopConfetti();
+            }
+            if (pageId === 'page-results') {
+                startContinuousConfetti();
+            }
+        }
+
+        function updateProgress() {
+            let correctCount = 0;
+            for (let i = 1; i <= 7; i++) { if (firstAttemptCorrect[i]) correctCount++; }
+            document.getElementById('progress-count').textContent = correctCount;
+            document.getElementById('progress-fill').style.width = (correctCount / 7 * 100) + '%';
+            document.getElementById('progress-fill').parentElement.setAttribute('aria-valuenow', (correctCount / 7 * 100));
+        }
+
+        function hasEmptyFields(taskNum) {
+            if (taskNum === 1) return ['t1-q1','t1-q2','t1-q3','t1-q4','t1-q5','t1-q6'].some(id => !document.getElementById(id).value.trim());
+            if (taskNum === 2) return ['t2-q1','t2-q2','t2-q3','t2-q4','t2-q5','t2-q6'].some(id => !document.getElementById(id).value.trim());
+            if (taskNum === 3) return ['t3-a1','t3-a2','t3-a3','t3-a4'].some(id => !document.getElementById(id).value.trim());
+            if (taskNum === 4) { for(let i=1; i<=18; i++) if(!document.getElementById(`t4-q${i}`).value.trim()) return true; return false; }
+            if (taskNum === 5) {
+                const ids = [
+                    't5-q1','t5-q2','t5-q3','t5-q4',
+                    't5-o1-1','t5-o1-2','t5-o1-3','t5-o1-4',
+                    't5-o2-1','t5-o2-2','t5-o2-3','t5-o2-4',
+                    't5-o3-1','t5-o3-2','t5-o3-3','t5-o3-4',
+                    't5-o4-1','t5-o4-2','t5-o4-3','t5-o4-4'
+                ];
+                return ids.some(id => !document.getElementById(id).value.trim());
+            }
+            if (taskNum === 6) return ['t6-1s','t6-1p','t6-2s','t6-3p'].some(id => !document.getElementById(id).value.trim());
+            if (taskNum === 7) return !document.getElementById('t7-solution').value.trim() || !document.getElementById('t7-answer').value.trim();
+            return false;
+        }
+
+        function saveTaskSnapshot(taskNum) {
+            const snap = {};
+            if (taskNum === 1) {
+                ['t1-q1','t1-q2','t1-q3','t1-q4','t1-q5','t1-q6'].forEach(id => snap[id] = document.getElementById(id).value);
+            } else if (taskNum === 2) {
+                ['t2-q1','t2-q2','t2-q3','t2-q4','t2-q5','t2-q6'].forEach(id => snap[id] = document.getElementById(id).value);
+            } else if (taskNum === 3) {
+                ['t3-a1','t3-a2','t3-a3','t3-a4'].forEach(id => snap[id] = document.getElementById(id).value);
+            } else if (taskNum === 4) {
+                for (let i = 1; i <= 18; i++) snap[`t4-q${i}`] = document.getElementById(`t4-q${i}`).value;
+            } else if (taskNum === 5) {
+                const ids = [
+                    't5-q1','t5-q2','t5-q3','t5-q4',
+                    't5-o1-1','t5-o1-2','t5-o1-3','t5-o1-4',
+                    't5-o2-1','t5-o2-2','t5-o2-3','t5-o2-4',
+                    't5-o3-1','t5-o3-2','t5-o3-3','t5-o3-4',
+                    't5-o4-1','t5-o4-2','t5-o4-3','t5-o4-4'
+                ];
+                ids.forEach(id => snap[id] = document.getElementById(id).value);
+            } else if (taskNum === 6) {
+                ['t6-1s','t6-1p','t6-2s','t6-3p'].forEach(id => snap[id] = document.getElementById(id).value);
+            } else if (taskNum === 7) {
+                snap['t7-solution'] = document.getElementById('t7-solution').value;
+                snap['t7-answer'] = document.getElementById('t7-answer').value;
+            }
+            taskSnapshots[taskNum] = snap;
+        }
+
+        function disableTaskInputs(taskNum) {
+            if (taskNum === 7) return;
+            if (taskNum === 1) ['t1-q1','t1-q2','t1-q3','t1-q4','t1-q5','t1-q6'].forEach(id => document.getElementById(id).disabled = true);
+            if (taskNum === 2) ['t2-q1','t2-q2','t2-q3','t2-q4','t2-q5','t2-q6'].forEach(id => document.getElementById(id).disabled = true);
+            if (taskNum === 3) ['t3-a1','t3-a2','t3-a3','t3-a4'].forEach(id => document.getElementById(id).disabled = true);
+            if (taskNum === 4) { for(let i=1; i<=18; i++) document.getElementById(`t4-q${i}`).disabled = true; }
+            if (taskNum === 5) {
+                const ids = [
+                    't5-q1','t5-q2','t5-q3','t5-q4',
+                    't5-o1-1','t5-o1-2','t5-o1-3','t5-o1-4',
+                    't5-o2-1','t5-o2-2','t5-o2-3','t5-o2-4',
+                    't5-o3-1','t5-o3-2','t5-o3-3','t5-o3-4',
+                    't5-o4-1','t5-o4-2','t5-o4-3','t5-o4-4'
+                ];
+                ids.forEach(id => document.getElementById(id).disabled = true);
+            }
+            if (taskNum === 6) ['t6-1s','t6-1p','t6-2s','t6-3p'].forEach(id => document.getElementById(id).disabled = true);
+        }
+
+        function checkTask(taskNum) {
+            unlockAudio();
+            let feedbackEl = document.getElementById('fb-task' + taskNum);
+            
+            if (taskChecked[taskNum]) {
+                feedbackEl.textContent = "Задание уже проверено. Переходите к следующему заданию.";
+                feedbackEl.className = "feedback-msg error";
+                return;
+            }
+
+            feedbackEl.textContent = "";
+            feedbackEl.className = "feedback-msg";
+
+            if (hasEmptyFields(taskNum)) {
+                feedbackEl.textContent = "Нет записи решения! Заполни пустые строки!";
+                feedbackEl.className = "feedback-msg error";
+                return;
+            }
+
+            saveTaskSnapshot(taskNum);
+            disableTaskInputs(taskNum);
+
+            let result;
+            if (taskNum === 1) result = checkTask1();
+            else if (taskNum === 2) result = checkTask2();
+            else if (taskNum === 3) result = checkTask3();
+            else if (taskNum === 4) result = checkTask4();
+            else if (taskNum === 5) result = checkTask5();
+            else if (taskNum === 6) result = checkTask6();
+            else if (taskNum === 7) result = checkTask7();
+
+            if (result.correct) {
+                feedbackEl.textContent = result.msg || "Верно! Молодец!";
+                feedbackEl.classList.add('success');
+                playWinSound();
+                firstAttemptCorrect[taskNum] = true;
+                taskChecked[taskNum] = true;
+                updateProgress();
+            } else {
+                feedbackEl.textContent = result.msg || "Ошибка!";
+                feedbackEl.classList.add('error');
+                taskChecked[taskNum] = true;
+                errorsCount++;
+            }
+        }
+
+        function normalizeStr(str) {
+            return str.replace(/\s/g, '').replace(/[хxX]/g, '*').replace(/[÷:]/g, '/').toLowerCase();
+        }
+
+        function checkTask1() {
+            const v1 = document.getElementById('t1-q1').value.trim().replace(/\s/g, '');
+            const v2 = document.getElementById('t1-q2').value.trim().replace(/\s/g, '');
+            const v3 = document.getElementById('t1-q3').value.trim().replace(/\s/g, '');
+            const v4 = document.getElementById('t1-q4').value.trim().replace(/\s/g, '');
+            const v5 = document.getElementById('t1-q5').value.trim().replace(/\s/g, '');
+            const v6 = document.getElementById('t1-q6').value.trim().replace(/\s/g, '');
+            const isCorrect = (v1 === '8999999' && v2 === '899998' && v3 === '539888' && v4 === '167778' && v5 === '799999' && v6 === '899799');
+            return { correct: isCorrect, msg: isCorrect ? "Верно! Молодец!" : "Ошибка!" };
+        }
+
+        function checkTask2() {
+            const v1 = document.getElementById('t2-q1').value.trim().replace(/\s/g, '');
+            const v2 = document.getElementById('t2-q2').value.trim().replace(/\s/g, '');
+            const v3 = document.getElementById('t2-q3').value.trim().replace(/\s/g, '');
+            const v4 = document.getElementById('t2-q4').value.trim().replace(/\s/g, '');
+            const v5 = document.getElementById('t2-q5').value.trim().replace(/\s/g, '');
+            const v6 = document.getElementById('t2-q6').value.trim().replace(/\s/g, '');
+            const isCorrect = (v1 === '7600' && v2 === '17960' && v3 === '859860' && v4 === '1000020' && v5 === '229240' && v6 === '110110');
+            return { correct: isCorrect, msg: isCorrect ? "Верно! Молодец!" : "Ошибка!" };
+        }
+
+        function checkTask3() {
+            const getVal = (id) => document.getElementById(id).value.replace(/\s/g, '').replace(/[+\-]/g, '');
+            const a1 = getVal('t3-a1');
+            const a2 = getVal('t3-a2');
+            const a3 = getVal('t3-a3');
+            const a4 = getVal('t3-a4');
+            const isCorrect = (a1 === '943' && a2 === '820' && a3 === '516' && a4 === '257');
+            return { correct: isCorrect, msg: isCorrect ? "Верно! Молодец!" : "Ошибка!" };
+        }
+
+        function checkTask4() {
+            const answers = ['48','70','3', '6','10','40', '28','25','8', '5','5','80', '24','72','5', '2','9','81'];
+            let allCorrect = true;
+            for(let i=0; i<18; i++) {
+                let val = normalizeStr(document.getElementById(`t4-q${i+1}`).value);
+                if (val !== answers[i]) allCorrect = false;
+            }
+            return { correct: allCorrect, msg: allCorrect ? "Верно! Молодец!" : "Ошибка!" };
+        }
+
+        function checkTask5() {
+            const o1_1 = document.getElementById('t5-o1-1').value.trim();
+            const o1_2 = document.getElementById('t5-o1-2').value.trim();
+            const o1_3 = document.getElementById('t5-o1-3').value.trim();
+            const o1_4 = document.getElementById('t5-o1-4').value.trim();
+            const isOrder1 = (o1_1 === '2' && o1_2 === '1' && o1_3 === '3' && o1_4 === '4');
+            const q1 = document.getElementById('t5-q1').value.trim().replace(/\s/g, '');
+            const isCalc1 = (q1 === '474');
+
+            const o2_1 = document.getElementById('t5-o2-1').value.trim();
+            const o2_2 = document.getElementById('t5-o2-2').value.trim();
+            const o2_3 = document.getElementById('t5-o2-3').value.trim();
+            const o2_4 = document.getElementById('t5-o2-4').value.trim();
+            const isOrder2 = (o2_1 === '1' && o2_2 === '3' && o2_3 === '2' && o2_4 === '4');
+            const q2 = document.getElementById('t5-q2').value.trim().replace(/\s/g, '');
+            const isCalc2 = (q2 === '10');
+
+            const o3_1 = document.getElementById('t5-o3-1').value.trim();
+            const o3_2 = document.getElementById('t5-o3-2').value.trim();
+            const o3_3 = document.getElementById('t5-o3-3').value.trim();
+            const o3_4 = document.getElementById('t5-o3-4').value.trim();
+            const isOrder3 = (o3_1 === '2' && o3_2 === '3' && o3_3 === '1' && o3_4 === '4');
+            const q3 = document.getElementById('t5-q3').value.trim().replace(/\s/g, '');
+            const isCalc3 = (q3 === '10');
+
+            const o4_1 = document.getElementById('t5-o4-1').value.trim();
+            const o4_2 = document.getElementById('t5-o4-2').value.trim();
+            const o4_3 = document.getElementById('t5-o4-3').value.trim();
+            const o4_4 = document.getElementById('t5-o4-4').value.trim();
+            const isOrder4 = (o4_1 === '2' && o4_2 === '4' && o4_3 === '3' && o4_4 === '1');
+            const q4 = document.getElementById('t5-q4').value.trim().replace(/\s/g, '');
+            const isCalc4 = (q4 === '34');
+
+            const isOrderCorrect = isOrder1 && isOrder2 && isOrder3 && isOrder4;
+            const isCalcCorrect = isCalc1 && isCalc2 && isCalc3 && isCalc4;
+
+            if (!isOrderCorrect || !isCalcCorrect) {
+                return { correct: false, msg: "Ошибка!" };
+            }
+            return { correct: true, msg: "Верно! Молодец!" };
+        }
+
+        function checkTask6() {
+            const s1 = document.getElementById('t6-1s').value.trim();
+            const p1 = document.getElementById('t6-1p').value.trim();
+            const s2 = document.getElementById('t6-2s').value.trim();
+            const p3 = document.getElementById('t6-3p').value.trim();
+
+            const unitRegex = /[а-яё]/i;
+            if (!unitRegex.test(s1) || !unitRegex.test(p1) || !unitRegex.test(s2) || !unitRegex.test(p3)) {
+                 return { correct: false, msg: "Ошибка!" };
+            }
+
+            const v1s = s1.replace(/\s/g, '').toLowerCase();
+            const v1p = p1.replace(/\s/g, '').toLowerCase();
+            const v2s = s2.replace(/\s/g, '').toLowerCase();
+            const v3p = p3.replace(/\s/g, '').toLowerCase();
+
+            const isCorrect = (
+                (v1s.includes('64') && (v1s.includes('см2') || v1s.includes('см²') || v1s.includes('кв.см'))) &&
+                v1p.includes('32') &&
+                (v2s.includes('9') && (v2s.includes('м2') || v2s.includes('м²') || v2s.includes('кв.м'))) &&
+                v3p.includes('32')
+            );
+
+            return { correct: isCorrect, msg: isCorrect ? "Верно! Молодец!" : "Ошибка!" };
+        }
+
+        function checkTask7() {
+            const rawSol = document.getElementById('t7-solution').value;
+            const rawAns = document.getElementById('t7-answer').value.trim();
+
+            const solNormalized = rawSol.toLowerCase().replace(/\s/g, '').replace(/[хxX]/g, '*');
+            const hasGrossError = /4[\*хx]60/.test(solNormalized);
+
+            const explanationMatches = rawSol.match(/[а-яё]{4,}/gi) || [];
+            const hasExplanations = explanationMatches.length >= 2;
+
+            const hasCorrectAnswer = /360/i.test(rawAns);
+
+            if (hasGrossError || !hasExplanations || !hasCorrectAnswer) {
+                return { correct: false, msg: "Ошибка!" };
+            }
+
+            return { correct: true, msg: "Верно! Молодец!" };
+        }
+
+        function showResults() {
+            if (!taskChecked[7]) {
+                alert("Пожалуйста, проверь задание 7 перед завершением.");
+                return;
+            }
+            
+            nextPage('page-results');
+            let correct = 0;
+            for(let i=1; i<=7; i++) if(firstAttemptCorrect[i]) correct++;
+            const errors = 7 - correct;
+            
+            document.getElementById('res-name').textContent = studentName;
+            document.getElementById('res-correct').textContent = `Верно: ${correct} из 7 заданий`;
+            document.getElementById('res-errors').textContent = errors;
+            
+            let grade = 2;
+            let motivation = "";
+            if (errors === 0) {
+                grade = 5;
+                motivation = "Отличная работа! Высокий уровень знаний!";
+                startContinuousConfetti();
+                playWinSound();
+            } else if (errors <= 2) {
+                grade = 4;
+                motivation = "Хорошо! Но ты можешь лучше!";
+            } else if (errors <= 5) {
+                grade = 3;
+                motivation = "Уровень знаний средний. Надо ещё упорно тренироваться!";
+            } else {
+                grade = 2;
+                motivation = "Очень плохо! Запомни: упорные тренировки достигнут высоких результатов! Заставь себя тренироваться!";
+            }
+            
+            document.getElementById('res-grade').textContent = `Оценка ${grade}`;
+            document.getElementById('res-motivation').textContent = motivation;
+
+            sendToGoogleSheets(correct, errors, grade);
+        }
+
+        function sendToGoogleSheets(correct, errors, grade) {
+            if (workFinished) return;
+            workFinished = true;
+
+            const data = {
+                date: new Date().toISOString(),
+                name: studentName,
+                correct: correct,
+                total: 7,
+                errors: errors,
+                grade: grade.toString()
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(() => console.log("Данные успешно отправлены в Google Sheets"))
+              .catch(err => console.error("Ошибка отправки:", err));
+        }
+
+        function getVal(id) {
+            if (taskSnapshots[currentTaskForPDF] && taskSnapshots[currentTaskForPDF][id] !== undefined) {
+                return taskSnapshots[currentTaskForPDF][id];
+            }
+            const el = document.getElementById(id);
+            return el ? el.value : '';
+        }
+
+        function generatePDF() {
+            let correct = 0;
+            for(let i=1; i<=7; i++) if(firstAttemptCorrect[i]) correct++;
+            const errors = 7 - correct;
+            const dateStr = new Date().toLocaleDateString('ru-RU');
+            const gradeText = document.getElementById('res-grade').textContent.replace('Оценка ', '');
+            
+            let mistakesHTML = `<h2 style="text-align: center; color: #cc0000; margin-top: 20px;">Работа над ошибками</h2>`;
+            
+            if (errors === 0) {
+                mistakesHTML += `<p style="text-align: center; color: #2e7d32; font-weight: bold; font-size: 18px;">Ошибок нет! Отличная работа!</p>`;
+            } else {
+                if (!firstAttemptCorrect[1]) {
+                    currentTaskForPDF = 1;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 1. Тема: «Нумерация многозначных чисел в пределах 1 000 000»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Напиши число, которое предшествует при счёте числу.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p><p style="background: #f9f9f9; padding: 8px; font-size: 14px;">${getVal('t1-q1') || '_'}, 9 000 000; ${getVal('t1-q2') || '_'}, 899 999; ${getVal('t1-q3') || '_'}, 539 889; ${getVal('t1-q4') || '_'}, 167 779; ${getVal('t1-q5') || '_'}, 800 000; ${getVal('t1-q6') || '_'}, 899 800.</p><hr style="margin: 15px 0;">`;
+                }
+                if (!firstAttemptCorrect[2]) {
+                    currentTaskForPDF = 2;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 2. Тема: «Нумерация многозначных чисел в пределах 1 000 000»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Напиши число, которое следует в натуральном ряду за числом.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p><p style="background: #f9f9f9; padding: 8px; font-size: 14px;">7599, ${getVal('t2-q1') || '_'}; 17 959, ${getVal('t2-q2') || '_'}; 859 859, ${getVal('t2-q3') || '_'}; 1 000 019, ${getVal('t2-q4') || '_'}; 229 239, ${getVal('t2-q5') || '_'}; 110 109, ${getVal('t2-q6') || '_'}</p><hr style="margin: 15px 0;">`;
+                }
+                if (!firstAttemptCorrect[3]) {
+                    currentTaskForPDF = 3;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 3. Тема: «Письменное сложение и вычитание в столбик»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Реши выражения.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p><p style="background: #f9f9f9; padding: 8px; font-size: 14px;">646 + 297 = ${getVal('t3-a1') || '_'}<br>397 + 423 = ${getVal('t3-a2') || '_'}<br>900 – 384 = ${getVal('t3-a3') || '_'}<br>945 – 688 = ${getVal('t3-a4') || '_'}</p><hr style="margin: 15px 0;">`;
+                }
+                if (!firstAttemptCorrect[4]) {
+                    currentTaskForPDF = 4;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 4. Тема: «Таблица умножения и деления»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Вычисли.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p><ul style="font-size: 14px; column-count: 2; background: #f9f9f9; padding: 15px; border-radius: 4px;">`;
+                    const t4Questions = ["8х6", "7х10", "12:4", "42:7", "50:5", "8х5", "4х7", "5х5", "64:8", "45:9", "15:3", "8х10", "8х3", "8х9", "40:8", "16:8", "27:3", "9х9"];
+                    for(let i=1; i<=18; i++) {
+                        mistakesHTML += `<li style="margin-bottom: 5px;">${t4Questions[i-1]} = ${getVal(`t4-q${i}`) || 'пусто'}</li>`;
+                    }
+                    mistakesHTML += `</ul><hr style="margin: 15px 0;">`;
+                }
+                if (!firstAttemptCorrect[5]) {
+                    currentTaskForPDF = 5;
+                    mistakesHTML += `<h3 style="color: #3e2723; page-break-before: always;">Задание 5. Тема: «Порядок действий в выражении»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Расставь порядок действий над выражениями и вычисли их значения.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p>`;
+                    
+                    mistakesHTML += `<div style="display: flex; align-items: flex-end; margin-bottom: 15px; font-size: 16px; font-weight: bold; flex-wrap: wrap;">
+                        <span style="line-height:22px;">360</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o1-1') || '_'}</span><span style="line-height:22px;">:</span></span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 2px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o1-2') || '_'}</span><span style="line-height:22px;">(9 – 3)</span></span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o1-3') || '_'}</span><span style="line-height:22px;">×</span></span>
+                        <span style="line-height:22px;">8</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o1-4') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="line-height:22px;">6 = ${getVal('t5-q1') || 'пусто'}</span>
+                    </div>`;
+
+                    mistakesHTML += `<div style="display: flex; align-items: flex-end; margin-bottom: 15px; font-size: 16px; font-weight: bold; flex-wrap: wrap;">
+                        <span style="line-height:22px;">360</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o2-1') || '_'}</span><span style="line-height:22px;">:</span></span>
+                        <span style="line-height:22px;">9</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o2-2') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="line-height:22px;">3</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o2-3') || '_'}</span><span style="line-height:22px;">×</span></span>
+                        <span style="line-height:22px;">8</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o2-4') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="line-height:22px;">6 = ${getVal('t5-q2') || 'пусто'}</span>
+                    </div>`;
+
+                    mistakesHTML += `<div style="display: flex; align-items: flex-end; margin-bottom: 15px; font-size: 16px; font-weight: bold; flex-wrap: wrap;">
+                        <span style="line-height:22px;">360</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o3-1') || '_'}</span><span style="line-height:22px;">:</span></span>
+                        <span style="line-height:22px;">9</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o3-2') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 2px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o3-3') || '_'}</span><span style="line-height:22px;">(3 × 8)</span></span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o3-4') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="line-height:22px;">6 = ${getVal('t5-q3') || 'пусто'}</span>
+                    </div>`;
+
+                    mistakesHTML += `<div style="display: flex; align-items: flex-end; margin-bottom: 15px; font-size: 16px; font-weight: bold; flex-wrap: wrap;">
+                        <span style="line-height:22px;">360</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o4-1') || '_'}</span><span style="line-height:22px;">:</span></span>
+                        <span style="line-height:22px;">9</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o4-2') || '_'}</span><span style="line-height:22px;">–</span></span>
+                        <span style="line-height:22px;">3</span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 4px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o4-3') || '_'}</span><span style="line-height:22px;">×</span></span>
+                        <span style="display:inline-flex; flex-direction:column; align-items:center; margin: 0 2px;"><span style="border:1px solid #000; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px;">${getVal('t5-o4-4') || '_'}</span><span style="line-height:22px;">(8 – 6)</span></span>
+                        <span style="line-height:22px;">= ${getVal('t5-q4') || 'пусто'}</span>
+                    </div><hr style="margin: 15px 0;">`;
+                }
+                if (!firstAttemptCorrect[6]) {
+                    currentTaskForPDF = 6;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 6. Тема: «Периметр и площадь прямоугольника»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">Вычисли устно и заполни пропуски.</p>`;
+                    mistakesHTML += `<p style="font-weight: bold;">Ваши ответы:</p>`;
+                    
+                    mistakesHTML += `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px; font-size: 12px;">`;
+                    
+                    mistakesHTML += `<div style="border:1px solid #ccc; padding:5px; text-align:center;">
+                        <div style="width:40px; height:40px; border:2px solid #000; margin:20px auto 0; position:relative;">
+                             <span style="position:absolute; left:50%; top:-18px; transform:translateX(-50%); font-size:10px;">8 см</span>
+                             <span style="position:absolute; right:-30px; top:50%; transform:translateY(-50%); font-size:10px;">8 см</span>
+                        </div>
+                        <div style="margin-top:5px;">S=${getVal('t6-1s') || '_'}, Р=${getVal('t6-1p') || '_'}</div>
+                    </div>`;
+                    
+                    mistakesHTML += `<div style="border:1px solid #ccc; padding:5px; text-align:center;">
+                        <div style="width:35px; height:35px; border:2px solid #000; margin:0 auto;"></div>
+                        <div style="font-weight:bold; margin-top:5px;">Р = 12 м</div>
+                        <div>S=${getVal('t6-2s') || '_'}</div>
+                    </div>`;
+
+                    mistakesHTML += `<div style="border:1px solid #ccc; padding:5px; text-align:center;">
+                        <div style="width:45px; height:25px; border:2px solid #000; margin:0 auto; position:relative;">
+                             <span style="position:absolute; right:-30px; top:50%; transform:translateY(-50%); font-size:10px;">9 дм</span>
+                        </div>
+                        <div style="font-weight:bold; margin-top:5px;">S = 63 кв. дм.</div>
+                        <div>Р=${getVal('t6-3p') || '_'}</div>
+                    </div>`;
+                    
+                    mistakesHTML += `</div><hr style="margin: 15px 0;">`;
+                }
+                
+                if (!firstAttemptCorrect[7]) {
+                    currentTaskForPDF = 7;
+                    mistakesHTML += `<h3 style="color: #3e2723;">Задание 7. Тема: «Решение арифметических задач»</h3>`;
+                    mistakesHTML += `<p style="font-style: italic;">В большой бочке 120 л воды, а в маленькой бочке в 2 раза меньше. Сколько литров воды в большой бочке и в четырёх маленьких бочках вместе? Запиши решение с пояснениями и ответ.</p>`;
+                    
+                    mistakesHTML += `<p style="font-weight: bold;">Твой ответ:</p><p style="background: #f9f9f9; padding: 8px; font-size: 14px; white-space: pre-wrap; border: 1px solid #ccc;">Решение: ${getVal('t7-solution') || 'пусто'}\nОтвет: ${getVal('t7-answer') || 'пусто'}</p><hr style="margin: 15px 0;">`;
+                }
+            }
+            currentTaskForPDF = 0;
+
+            const pdfContent = `
+                <div style="font-family: Arial, sans-serif; padding: 20px; color: #3e2723; line-height: 1.5;">
+                    <h1 style="text-align: center; color: #3e2723; margin-bottom: 5px;">Контрольная работа</h1>
+                    <p style="text-align: center; font-size: 14px; color: #666; margin-top: 0;">Результаты проверки</p>
+                    <hr style="border: 1px solid #d9c8a9; margin: 15px 0;">
+                    <p><strong>Ученик:</strong> ${studentName}</p>
+                    <p><strong>Дата:</strong> ${dateStr}</p>
+                    <p><strong>Всего заданий:</strong> 7</p>
+                    <p><strong>Верно выполнено:</strong> <span style="color: #2e7d32; font-weight: bold;">${correct}</span></p>
+                    <p><strong>Допущено ошибок:</strong> <span style="color: #cc0000; font-weight: bold;">${errors}</span></p>
+                    <p><strong>Оценка:</strong> <span style="color: #800000; font-weight: bold; font-size: 18px;">${gradeText}</span></p>
+                    ${mistakesHTML}
+                    <p style="text-align: center; font-size: 12px; color: #888; margin-top: 20px;">Документ сгенерирован автоматически. Правильные решения не отображаются в целях самостоятельной работы над ошибками.</p>
+                </div>
+            `;
+
+            const element = document.createElement('div');
+            element.innerHTML = pdfContent;
+            document.body.appendChild(element);
+
+            const opt = {
+                margin: 10,
+                filename: `Контрольная_работа_${studentName.replace(/[^а-яА-ЯёЁa-zA-Z0-9]/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                document.body.removeChild(element);
+            }).catch(err => {
+                console.error("Ошибка генерации PDF:", err);
+                document.body.removeChild(element);
+                alert("Не удалось создать PDF. Попробуйте еще раз.");
+            });
+        }
+
+        function startContinuousConfetti() {
+            const container = document.querySelector('.right-frame .confetti-layer');
+            if (!container) return;
+            container.innerHTML = '';
+            if (window.confettiInterval) clearInterval(window.confettiInterval);
+            
+            const flowers = ['🌸', '🌺', '🌻', '🌼', '🌷', '💐', '🌹'];
+            
+            const addFlower = () => {
+                const el = document.createElement('div');
+                el.classList.add('flower-particle');
+                el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                el.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                container.appendChild(el);
+                
+                setTimeout(() => {
+                    if (el.parentNode === container) container.removeChild(el);
+                }, 5000);
+            };
+
+            for(let i = 0; i < 15; i++) setTimeout(addFlower, i * 100);
+            window.confettiInterval = setInterval(addFlower, 300);
+        }
+
+        function stopConfetti() {
+            if (window.confettiInterval) {
+                clearInterval(window.confettiInterval);
+                window.confettiInterval = null;
+            }
+            const container = document.querySelector('.right-frame .confetti-layer');
+            if (container) container.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
